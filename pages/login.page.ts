@@ -13,6 +13,7 @@ export class LoginPage {
     this.login = page.getByRole("button", { name: "Login" });
   }
 
+  // ? for all types of logins, valid, invalid, retries
   async submitLogin(
     username: string,
     password: string,
