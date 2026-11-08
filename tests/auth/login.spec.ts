@@ -9,6 +9,7 @@ test.beforeEach(async ({ page }) => {
 
 // * VALID LOGIN
 test("VERIFY VALID CREDENTIALS", async ({ page }) => {
+  // Test data imported from test folder
   const { username, password } = loginData[0];
   const loginPage = new LoginPage(page);
   await loginPage.submitLogin(username, password);
@@ -18,10 +19,13 @@ test("VERIFY VALID CREDENTIALS", async ({ page }) => {
 
 // *LOGIN USING THE KEYBOARD
 test("VERIFY ENTER KEYBOARD LOGIN", async ({ page }) => {
+  // ARRANGE
   const { username, password } = loginData[0];
   const loginPage = new LoginPage(page);
+  // ACT
   await loginPage.submitLogin(username, password, true);
 
+  // ASSERT
   await expect(page).toHaveURL(/inventory.html/);
 });
 
@@ -38,10 +42,12 @@ test("VERIFY LOCKED OUT USER", async ({ page }) => {
 
 // *CORRECT CREDENTIALS AFTER ENTERING INCORRECT CREDENTIALS
 test("VERIFY CREDENTIALS RETRY", async ({ page }) => {
+  // ARRANGE
   const loginPage = new LoginPage(page);
   const { username: invalidUsername, password: invalidPassword } = loginData[3];
   const { username, password } = loginData[0];
 
+  // ACT
   await loginPage.submitLogin(invalidUsername, invalidPassword);
   await expect(
     page.getByText(
@@ -69,7 +75,7 @@ test("DISMISS MESSAGE", async ({ page }) => {
   await expect(dismissButton).toBeVisible();
   await dismissButton.click();
 
-  // 4. Corrected syntax to assert the button is now hidden
+  // Assert error no longer visible after clicking dismiss
   await expect(dismissButton).not.toBeVisible();
 });
 
