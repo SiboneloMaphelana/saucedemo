@@ -11,7 +11,7 @@ export class LoginPage {
     this.username = page.getByRole("textbox", { name: "username" });
     this.password = page.getByRole("textbox", { name: "password" });
     this.login = page.getByRole("button", { name: "Login" });
-  }
+  };
 
   // ? for all types of logins, valid, invalid, retries
   async submitLogin(
@@ -27,5 +27,5 @@ export class LoginPage {
     } else {
       await this.login.click();
     }
-  }
+  };
 }
