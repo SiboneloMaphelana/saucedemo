@@ -1,13 +1,35 @@
 import type { Locator, Page } from "@playwright/test";
 
+export type ProductSortOption = "za" | "lohi" | "hilo";
+
 export class ProductPage {
   readonly products: Locator;
+  readonly productNames: Locator;
   readonly price: Locator;
+  readonly cartBadge: Locator;
+  readonly sortDropdown: Locator;
 
   constructor(page: Page) {
     this.products = page.locator(".inventory_item");
+    this.productNames = page.locator(".inventory_item_name");
     this.price = page.locator(".inventory_item_price");
+    this.cartBadge = page.locator(".shopping_cart_badge");
+    this.sortDropdown = page.getByRole("combobox", { name: "Sort products" });
   };
 
-  
+  addToCartButton(productName: string): Locator {
+    return this.products
+      .filter({ hasText: productName })
+      .getByRole("button", { name: "Add to cart" });
+  };
+
+  removeFromCartButton(productName: string): Locator {
+    return this.products
+      .filter({ hasText: productName })
+      .getByRole("button", { name: "Remove" });
+  };
+
+  async sortProducts(option: ProductSortOption): Promise<void> {
+    await this.sortDropdown.selectOption(option);
+  };
 }
