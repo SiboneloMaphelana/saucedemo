@@ -3,7 +3,7 @@ import { LoginPage } from "../../pages/login.page";
 import { ProductPage } from "../../pages/product.page";
 import loginData from "../../test-data/login.json";
 import productsData from "../../test-data/products.json";
-import { ProductDetailsPage } from "../../pages/product-details.page";
+import { ProductDetailsPage } from "../../pages/inventory-item.page";
 
 test.beforeEach(async ({ page }) => {
   const loginPage = new LoginPage(page);
