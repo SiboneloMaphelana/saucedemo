@@ -4,11 +4,18 @@ import { ProductPage } from "../../pages/product.page";
 import loginData from "../../test-data/login.json";
 import productsData from "../../test-data/products.json";
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page }, testInfo) => {
+  console.log(`[TAF] START | ${testInfo.testId} | ${testInfo.title}`);
   const loginPage = new LoginPage(page);
   const { username, password } = loginData[0];
   await page.goto("");
   await loginPage.submitLogin(username, password);
+});
+
+test.afterEach(async ({}, testInfo) => {
+  console.log(
+    `[TAF] END | ${testInfo.testId} | ${testInfo.status ?? "unknown"} | ${testInfo.duration}ms`,
+  );
 });
 
 test.describe("ADDING ITEMS TO CART TESTS", () => {

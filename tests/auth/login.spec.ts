@@ -3,8 +3,15 @@ import { test, expect } from "@playwright/test";
 import { LoginPage } from "../../pages/login.page";
 import loginData from "../../test-data/login.json";
 
-test.beforeEach(async ({ page }) => {
+test.beforeEach(async ({ page }, testInfo) => {
+  console.log(`[TAF] START | ${testInfo.testId} | ${testInfo.title}`);
   await page.goto("");
+});
+
+test.afterEach(async ({}, testInfo) => {
+  console.log(
+    `[TAF] END | ${testInfo.testId} | ${testInfo.status ?? "unknown"} | ${testInfo.duration}ms`,
+  );
 });
 
 // * VALID LOGIN
