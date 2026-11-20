@@ -24,6 +24,51 @@ test("logs out from the navigation menu", async ({ page }) => {
   await expect(loginPage.login).toBeVisible();
 });
 
+test("keeps cart products after logging out and back in", async ({ page }) => {
+  const navigationPage = new NavigationPage(page);
+  const loginPage = new LoginPage(page);
+  const productPage = new ProductPage(page);
+  const selectedProducts = productsData.slice(0, 2);
+  const { username, password } = loginData[0];
+
+  for (const product of selectedProducts) {
+    await productPage.addToCartButton(product.name).click();
+  }
+  await expect(productPage.cartBadge).toHaveText(
+    String(selectedProducts.length),
+  );
+
+  await navigationPage.menuButton.click();
+  await navigationPage.logoutLink.click();
+  await loginPage.submitLogin(username, password);
+
+  await expect(page).toHaveURL(/inventory\.html/);
+  await expect(productPage.cartBadge).toHaveText(
+    String(selectedProducts.length),
+  );
+  for (const product of selectedProducts) {
+    await expect(productPage.removeFromCartButton(product.name)).toBeVisible();
+  }
+});
+
+test("denies inventory access when opened without logging in", async ({
+  page,
+}) => {
+  const navigationPage = new NavigationPage(page);
+  const loginPage = new LoginPage(page);
+  const productPage = new ProductPage(page);
+
+  await navigationPage.menuButton.click();
+  await navigationPage.logoutLink.click();
+  await page.goto("/inventory.html");
+
+  await expect(loginPage.login).toBeVisible();
+  await expect(page.getByRole("alert")).toContainText(
+    "You can only access '/inventory.html' when you are logged in.",
+  );
+  await expect(productPage.products).toHaveCount(0);
+});
+
 test("navigates to the cart using the cart icon", async ({ page }) => {
   const navigationPage = new NavigationPage(page);
   const cartPage = new CartPage(page);
